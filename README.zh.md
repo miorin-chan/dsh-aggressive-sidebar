@@ -19,8 +19,7 @@
 
 演示 Markdown 预览铺满会话区，左边栏仍可见。
 
-![Markdown 预览覆盖会话区，左边栏仍可见](docs/assets/screenshots/main-light.png)
-
-[深色主题](docs/assets/screenshots/main-dark.png)
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
+width="800" alt="Markdown 预览覆盖会话区，左边栏仍可见" src="docs/assets/screenshots/main-light.png"> </picture>
 
 [项目文档](docs/README.md)

@@ -20,8 +20,8 @@ in this directory and select it in **Plugins → Add plugin** (or via `install_b
 
 The screenshots show the Chinese UI with a demo Markdown preview extending to the left sidebar.
 
-![Markdown preview filling the conversation area while the left sidebar remains visible](docs/assets/screenshots/main-light.png)
-
-[Main view in dark mode](docs/assets/screenshots/main-dark.png)
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
+width="800" alt="Markdown preview filling the conversation area while the left sidebar remains visible"
+src="docs/assets/screenshots/main-light.png"> </picture>
 
 [Project documentation](docs/README.md)
