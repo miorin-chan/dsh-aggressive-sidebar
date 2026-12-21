@@ -9,6 +9,8 @@
       "ja": "右パネルの配置", "pt": "Painel direito", "ru": "Правая панель", "zh": "右栏布局"
     },
     "control": "choice",
+    "group": "@miorin/dsh-atlas-profile#layout",
+    "keywords": {"zh":["全屏","保留左栏","右侧栏"]},
     "options": [
       {
         "id": "native",
