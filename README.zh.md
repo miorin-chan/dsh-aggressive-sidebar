@@ -11,7 +11,6 @@
 
 选择保存在当前配置文件中。窗口窄于 768 px 时采用 DSH 原生全屏布局；浮窗不受影响。
 
-需要 DeepSeek Harness `0.2.2-rc.5` 或更新版本（支持 Desktop 与 Web）。
 可在 **外观模块化改良计划** 中直接开启，
 或在源码目录运行 `pnpm install --frozen-lockfile` 后从 **插件 → 添加插件** 选择本目录（也可用 `install_bundle` 安装）。
 

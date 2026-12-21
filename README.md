@@ -12,7 +12,6 @@ Choose an opening mode in **Plugins → Aggressive sidebar → Opening mode** (o
 The preference is saved in the active profile.
 Below 768 px, the right sidebar uses DSH's built-in fullscreen layout; floating panels stay unchanged.
 
-Requires DeepSeek Harness `0.2.2-rc.5` or newer (Desktop and Web).
 Enable **Aggressive sidebar** in **Visual Modular Improvement Plan**, or run `pnpm install --frozen-lockfile`
 in this directory and select it in **Plugins → Add plugin** (or via `install_bundle`).
 
