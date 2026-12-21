@@ -25,7 +25,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "THIRD_PARTY_NOTICES",
+    "THIRD-PARTY-NOTICES.md",
     "README.md",
     "README.zh.md",
     "DESIGN.md",
