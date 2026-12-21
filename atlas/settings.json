@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "owner": "@miorin/dsh-aggressive-sidebar",
+  "preferences": [{ "id": "mode", "scope": "profile", "values": ["left-sidebar", "fullscreen"] }],
+  "items": [{
+    "id": "wide-layout",
+    "title": {
+      "de": "Rechtes Panel", "en": "Right panel layout", "es": "Panel derecho", "fr": "Panneau droit",
+      "ja": "右パネルの配置", "pt": "Painel direito", "ru": "Правая панель", "zh": "右栏布局"
+    },
+    "control": "choice",
+    "options": [
+      {
+        "id": "native",
+        "label": {
+          "de": "Standard", "en": "Original", "es": "Original", "fr": "Original",
+          "ja": "標準", "pt": "Original", "ru": "Исходный", "zh": "原有布局"
+        },
+        "target": { "enabled": false }
+      },
+      {
+        "id": "keep-left",
+        "label": {
+          "de": "Links behalten", "en": "Keep left sidebar", "es": "Mantener barra izquierda", "fr": "Garder le volet gauche",
+          "ja": "左側を残す", "pt": "Manter barra esquerda", "ru": "Оставить левую панель", "zh": "保留左栏"
+        },
+        "target": { "enabled": true, "mode": "left-sidebar" }
+      },
+      {
+        "id": "full",
+        "label": {
+          "de": "Vollbild", "en": "Fullscreen", "es": "Pantalla completa", "fr": "Plein écran",
+          "ja": "全画面", "pt": "Tela cheia", "ru": "На весь экран", "zh": "全屏"
+        },
+        "target": { "enabled": true, "mode": "fullscreen" }
+      }
+    ]
+  }]
+}
