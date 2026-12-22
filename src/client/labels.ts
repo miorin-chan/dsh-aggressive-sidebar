@@ -17,8 +17,8 @@ export const LABELS = withKnobsLabels({
     sectionTitle: '侧栏展开',
     mode: '展开模式',
     fullscreen: '全屏',
-    leftSidebar: '到左边栏',
-    leftSidebarHint: '右侧面板展开至左侧边栏边缘，保留左边栏可见。',
+    leftSidebar: '到左侧栏',
+    leftSidebarHint: '右侧面板展开到左侧栏边缘，左侧栏保持可见。',
     fullscreenHint: '右侧面板铺满整个窗口区域。',
   },
   ja: {
