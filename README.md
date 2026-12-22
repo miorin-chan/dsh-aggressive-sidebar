@@ -4,7 +4,7 @@
 
 Expand the DeepSeek Harness right sidebar on wide windows and move keyboard focus into the active page when it opens.
 
-Choose an opening mode in **Plugins → Aggressive sidebar → Opening mode** (or on the aggregate bundle's detail page):
+Choose an opening mode in **Plugins → Aggressive sidebar → Opening mode**:
 
 - **Expand to the left sidebar** (default): covers the conversation area and keeps the left sidebar usable.
 - **Fullscreen**: covers the workspace.
@@ -12,8 +12,8 @@ Choose an opening mode in **Plugins → Aggressive sidebar → Opening mode** (o
 The preference is saved in the active profile.
 Below 768 px, the right sidebar uses DSH's built-in fullscreen layout; floating panels stay unchanged.
 
-Enable **Aggressive sidebar** in **Visual Modular Improvement Plan**, or run `pnpm install --frozen-lockfile`
-in this directory and select it in **Plugins → Add plugin** (or via `install_bundle`).
+Run `pnpm install --frozen-lockfile` in this directory and select it in **Plugins → Add plugin**
+(or via `install_bundle`).
 
 ## Screenshots
 
