@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Barra lateral agresiva",
-    "description": "En ventanas amplias, la barra lateral derecha se extiende por defecto hasta la barra izquierda. Puedes cambiar a pantalla completa en los detalles del complemento.",
-    "detail": "docs/DETAIL.es.md"
+    "description": "En ventanas anchas, abre la barra lateral derecha hasta el borde de la izquierda o, si lo prefiere, a pantalla completa."
   }
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "激进侧边栏",
-    "description": "窗口较宽时，右侧栏默认展开到左边栏的右缘。可在插件详情里切换为全屏。",
+    "description": "窗口较宽时，右侧栏一打开就展开到左侧栏边缘，也可以改为全屏。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

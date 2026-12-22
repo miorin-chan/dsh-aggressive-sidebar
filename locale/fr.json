@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Barre latérale agressive",
-    "description": "Dans une fenêtre large, la barre latérale droite s’étend par défaut jusqu’à la barre de gauche. Le mode plein écran est disponible dans les détails de l’extension.",
-    "detail": "docs/DETAIL.fr.md"
+    "description": "Dans une fenêtre large, ouvre la barre latérale droite jusqu’à celle de gauche ou, si vous préférez, en plein écran."
   }
 }

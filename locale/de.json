@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Aggressive Seitenleiste",
-    "description": "In breiten Fenstern reicht die rechte Seitenleiste standardmäßig bis zur linken Seitenleiste. In den Plugin-Details kannst du auf Vollbild umschalten.",
-    "detail": "docs/DETAIL.de.md"
+    "description": "Öffnet die rechte Seitenleiste in breiten Fenstern bis an die linke Seitenleiste oder auf Wunsch im Vollbild."
   }
 }

@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Barra lateral agressiva",
-    "description": "Em janelas largas, a barra lateral direita se expande até a barra esquerda por padrão. Você pode mudar para tela cheia nos detalhes do plugin.",
-    "detail": "docs/DETAIL.pt.md"
+    "description": "Em janelas largas, abre a barra lateral direita até a borda da esquerda ou, se você preferir, em tela cheia."
   }
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Aggressive sidebar",
-    "description": "In wide windows, the right sidebar opens up to the left sidebar by default. You can switch to fullscreen in the plugin details.",
+    "description": "In wide windows, opens the right sidebar all the way to the left sidebar, or to fullscreen if you choose.",
     "detail": "docs/DETAIL.md"
   }
 }
