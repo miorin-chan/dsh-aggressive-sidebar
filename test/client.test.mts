@@ -1,27 +1,30 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { test } from 'node:test'
+import { after, test } from 'node:test'
+import {
+  assertEightLocaleParity,
+  createObservableSource,
+  createTestConfigForm,
+  createTestContext,
+  loadClientBundle,
+} from '@miorin/dsh-plugin-test-kit'
 
-/** Capture the module registration the browser module loader would receive. */
-let registration
-globalThis.window = {
-  __ModuleLoader__: {
-    load(entry) {
-      registration = entry
-    },
-  },
-}
-await import('../client.js')
+const savedWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
+Object.defineProperty(globalThis, 'window', {
+  value: {},
+  configurable: true,
+  writable: true,
+})
+after(() => {
+  if (savedWindow !== undefined) Object.defineProperty(globalThis, 'window', savedWindow)
+  else Reflect.deleteProperty(globalThis, 'window')
+})
 
-assert.equal(registration.id, '@miorin/dsh-aggressive-sidebar')
+const bundle = loadClientBundle(new URL('../client.js', import.meta.url), {
+  expectedId: '@miorin/dsh-aggressive-sidebar',
+})
 const req = createRequire(import.meta.url)
-const fakePrimitives = {
-  SegmentedControl: () => null,
-  StateDot: () => null,
-  IconFullscreenOutlineMedium: () => null,
-  IconPanelLeftOutlineMedium: () => null,
-}
-const plugin = registration.factory(id => id === '@deepseek-ai/dsh-client-ui-primitives' ? fakePrimitives : req(id))
+const plugin = bundle.plugin
 
 /** Let queued microtasks run. */
 const flush = () => new Promise(resolve => setTimeout(resolve, 0))
@@ -33,15 +36,12 @@ const flush = () => new Promise(resolve => setTimeout(resolve, 0))
  */
 function surfaceStore(sessionId, { expanded = false, mode = 'push' } = {}) {
   let surface = { layout: { expanded, mode }, history: {}, minted: 0 }
-  const listeners = new Set()
+  const source = createObservableSource({ bySession: { [sessionId]: surface } })
   const modeCalls = []
 
-  function notify() {
-    for (const listener of [...listeners]) listener()
-  }
   function set(patch) {
     surface = { ...surface, layout: { ...surface.layout, ...patch } }
-    notify()
+    source.publish({ bySession: { [sessionId]: surface } })
   }
 
   const store = {
@@ -51,11 +51,8 @@ function surfaceStore(sessionId, { expanded = false, mode = 'push' } = {}) {
         set({ mode: next })
       },
     },
-    getSnapshot: () => ({ bySession: { [sessionId]: surface } }),
-    subscribe(listener) {
-      listeners.add(listener)
-      return () => listeners.delete(listener)
-    },
+    getSnapshot: () => source.getSnapshot(),
+    subscribe: listener => source.subscribe(listener),
   }
   return {
     store,
@@ -71,82 +68,56 @@ function surfaceStore(sessionId, { expanded = false, mode = 'push' } = {}) {
  * Build the smallest faithful Client context around the sidebar controller.
  * @param options - an already-adopted session, or a public face without the internal Map.
  */
-function harness({ adopted = new Map() } = {}) {
-  const disposers = []
-  const ctx = {
-    sidebarRight: { adopted, mounted: { getSnapshot: () => undefined } },
-    inject() {}, // The focus fixture has no Plugins or settings services.
-    effect(callback) {
-      const dispose = callback()
-      if (typeof dispose === 'function') disposers.push(dispose)
-      return dispose
-    },
-  }
-  return { ctx, adopted, disposeAll() { for (const dispose of disposers.reverse()) dispose() } }
+function harness({ adopted = new Map(), includeClientServices = false } = {}) {
+  const ctx = createTestContext({
+    includeClientServices,
+    services: { sidebarRight: { adopted, mounted: { getSnapshot: () => undefined } } },
+  })
+  return { ctx, adopted, disposeAll: () => ctx.disposeSync() }
 }
 
 test('registers mode form only on plugins.bundle.config without detail-section hacks', async () => {
-  const { ctx, disposeAll } = harness()
-  const slots = new Map()
-  const writes = []
-  const form = { set: async (key, value) => { writes.push([key, value]); return true } }
-  ctx.inject = (_services, apply) => apply(ctx)
-  ctx.configForms = { get(id) { assert.equal(id, 'dsh-aggressive-sidebar'); return form } }
-  ctx.locale = { register() {} }
-  ctx.slots = {
-    inject: (_name, register) => ctx.effect(register),
-    register(options, render) {
-      slots.set(options.name, { options, render })
-      return () => slots.delete(options.name)
-    },
-  }
+  const { ctx, disposeAll } = harness({ includeClientServices: true })
+  const form = createTestConfigForm({ mode: 'left-sidebar' })
+  ctx.configForms.register('dsh-aggressive-sidebar', form)
 
   plugin.apply(ctx)
-  const standalone = slots.get('plugins.bundle.config')
+  assertEightLocaleParity(ctx.locale.getNamespace('dsh-aggressive-sidebar'))
+  const standalone = ctx.slots.get('plugins.bundle.config')
   assert.ok(standalone)
-  assert.equal(slots.get('plugins.detail.section'), undefined)
+  assert.equal(ctx.slots.get('plugins.detail.section'), undefined)
   const settings = standalone.options.inject()
-  assert.equal(standalone.options.key, registration.id)
+  assert.equal(standalone.options.key, bundle.id)
   assert.equal(await settings.saveMode('fullscreen'), true)
-  assert.deepEqual(writes, [['mode', 'fullscreen']])
+  assert.deepEqual(form.setCalls, [['mode', 'fullscreen']])
   disposeAll()
-  assert.equal(slots.size, 0)
+  assert.equal(ctx.slots.size, 0)
+  ctx.assertClean([form])
 
-  const req = createRequire(import.meta.url)
   const stubReact = { ...req('react'), useId: () => ':mode-0:', useState: initial => [initial, () => {}] }
-  const stubPlugin = registration.factory(id => {
-    if (id === 'react') return stubReact
-    if (id === '@deepseek-ai/dsh-client-ui-primitives') return fakePrimitives
-    return req(id)
+  const stubBundle = loadClientBundle(new URL('../client.js', import.meta.url), {
+    expectedId: '@miorin/dsh-aggressive-sidebar',
+    react: stubReact,
   })
-  const stubSlots = new Map()
-  const stubHarness = harness()
-  stubHarness.ctx.inject = (_services, apply) => apply(stubHarness.ctx)
-  stubHarness.ctx.configForms = { get: () => form }
-  stubHarness.ctx.locale = { register() {} }
-  stubHarness.ctx.slots = {
-    inject: (_name, register) => stubHarness.ctx.effect(register),
-    register(options, render) {
-      stubSlots.set(options.name, { options, render })
-      return () => stubSlots.delete(options.name)
-    },
-  }
-  stubPlugin.apply(stubHarness.ctx)
-  const stubStandalone = stubSlots.get('plugins.bundle.config')
-  assert.equal(stubStandalone.render({
+  const stubHarness = harness({ includeClientServices: true })
+  const stubForm = createTestConfigForm({ mode: 'left-sidebar' })
+  stubHarness.ctx.configForms.register('dsh-aggressive-sidebar', stubForm)
+  stubBundle.plugin.apply(stubHarness.ctx)
+  const stubStandalone = stubHarness.ctx.slots.require('plugins.bundle.config')
+  assert.equal(stubStandalone.component({
     view: 'summary',
     saveMode: stubStandalone.options.inject().saveMode,
     useSidebarSettings: sel => sel({ status: 'ready', value: { mode: 'left-sidebar' }, writable: true }),
     t: String,
   }), null)
-  const modeElement = stubStandalone.render({
+  const modeElement = stubStandalone.component({
     view: 'page',
     saveMode: stubStandalone.options.inject().saveMode,
     useSidebarSettings: sel => sel({ status: 'ready', value: { mode: 'left-sidebar' }, writable: true }),
     t: String,
   })
   assert.equal(modeElement.props.className, 'dsh-aggressive-sidebar-settings')
-  assert.equal(modeElement.props.scope, registration.id)
+  assert.equal(modeElement.props.scope, bundle.id)
   const panel = modeElement.type(modeElement.props)
   const styleText = panel.props.children.find(child => child?.type === 'style')?.props?.children ?? ''
   assert.doesNotMatch(styleText, /plugins\.detail\.section/)
@@ -155,6 +126,7 @@ test('registers mode form only on plugins.bundle.config without detail-section h
   const serialized = JSON.stringify(modeElement, (_key, value) => typeof value === 'function' ? value.name : value)
   assert.match(serialized, /SegmentedControl/)
   stubHarness.disposeAll()
+  stubHarness.ctx.assertClean([stubForm])
 })
 
 test('pins a collapsed surface to fullscreen before the panel is ever opened', async () => {
@@ -510,26 +482,29 @@ function focusHarness(t, {
   fixture.bind(session)
   if (open) fixture.open()
   const adopted = new Map([['s1', { store: session.store, unsubscribe() {} }]])
-  const disposers = []
   let time = 0
   const frames = new Map()
   let frameId = 0
   let nativeCalls = 0
-  const previousWindow = globalThis.window
+  const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
   const page = fixture.page
   const requestAnimationFrame = callback => {
     frameId += 1
     frames.set(frameId, callback)
     return frameId
   }
-  globalThis.window = {
-    document: page.document,
-    performance: { now: () => time },
-    addEventListener() {},
-    removeEventListener() {},
-    requestAnimationFrame,
-    cancelAnimationFrame(id) { frames.delete(id) },
-  }
+  Object.defineProperty(globalThis, 'window', {
+    value: {
+      document: page.document,
+      performance: { now: () => time },
+      addEventListener() {},
+      removeEventListener() {},
+      requestAnimationFrame,
+      cancelAnimationFrame(id) { frames.delete(id) },
+    },
+    configurable: true,
+    writable: true,
+  })
   const sidebar = {
     adopted,
     mounted: { getSnapshot: () => mounted },
@@ -541,19 +516,15 @@ function focusHarness(t, {
       fixture.open()
     }
   }
-  const ctx = {
-    sidebarRight: sidebar,
-    inject() {}, // The focus fixture has no Plugins or settings services.
-    effect(callback) {
-      const dispose = callback()
-      if (typeof dispose === 'function') disposers.push(dispose)
-      return dispose
-    },
-  }
+  const ctx = createTestContext({
+    includeClientServices: false,
+    services: { sidebarRight: sidebar },
+  })
   plugin.apply(ctx)
   t.after(() => {
-    for (const dispose of disposers.reverse()) dispose()
-    globalThis.window = previousWindow
+    ctx.disposeSync()
+    if (previousWindow !== undefined) Object.defineProperty(globalThis, 'window', previousWindow)
+    else Reflect.deleteProperty(globalThis, 'window')
   })
   return {
     ...fixture, session, sidebar, adopted, frames,
@@ -565,7 +536,7 @@ function focusHarness(t, {
       for (const callback of callbacks) callback(time)
     },
     disposeAll() {
-      for (const dispose of disposers.reverse()) dispose()
+      ctx.disposeSync()
     },
     button() {
       return page.elements.find(element => element.hasAttribute('data-sidebar-right-expand'))
