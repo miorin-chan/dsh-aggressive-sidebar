@@ -94,7 +94,11 @@ function ModeSetting({ useSidebarSettings, saveMode, t, view }: ModeSettingProps
 const FRAME = ':has(> [data-rightbar-col]):has(> * > [data-slot="sidebar"]):not([data-sidebar-drawer])'
 const COLUMN = '> [data-rightbar-col]'
 const PANEL = `${COLUMN} [data-sidebar-right-panel='fullscreen']`
-const OPEN_FRAME = `${FRAME}:has(${COLUMN} [data-sidebar-right-session]:not([hidden]) [data-sidebar-right-panel='fullscreen'][data-sidebar-right-open])`
+const OPEN_PANEL = "[data-sidebar-right-session]:not([hidden]) [data-sidebar-right-panel='fullscreen'][data-sidebar-right-open]"
+const OPEN_FRAME = `${FRAME}:has(${COLUMN} ${OPEN_PANEL})`
+// The main column has no attribute of its own. Reaching it from the frame would put `:has()` left of a combinator,
+// where any change in the frame restyles the whole page, so the column looks for the open panel itself.
+const COVERED_MAIN = `:not([data-sidebar-drawer]) > :has(> * > [data-slot='main']):has(~ [data-rightbar-col] ${OPEN_PANEL})`
 // The native fullscreen layout suppresses easing. The sidebar remains visible
 // here, so let the frame's own animation move the shared edge.
 const ANIMATING_FRAME = `${OPEN_FRAME}[data-rightbar-fullscreen][data-animating]:not([data-dragging], [data-rightbar-instant])`
@@ -111,7 +115,7 @@ const WIDE_CSS = `
       width: auto !important;
       max-width: none;
     }
-    ${OPEN_FRAME} > :has(> * > [data-slot='main']) { interactivity: inert; }
+    ${COVERED_MAIN} { interactivity: inert; }
     ${OPEN_FRAME} > [data-side='sidebar'] {
       grid-column: 2 / -1;
       left: 0 !important;
