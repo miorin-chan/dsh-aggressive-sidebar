@@ -552,7 +552,7 @@ test('focuses a page content root when the column opens, without the toggle path
   ui.open()
   assert.equal(ui.frames.size, 1, 'the store transition starts the page focus')
   ui.runFrame()
-  assert.equal(ui.page.document.activeElement, ui.page.root)
+  assert.ok(ui.page.document.activeElement === ui.page.root)
   assert.deepEqual(ui.page.root.lastFocusOptions, { preventScroll: true })
   assert.equal(ui.frames.size, 0, 'content focus ends the retry')
   assert.equal(ui.nativeCalls(), 0, 'a plain open needs no toggle')
@@ -564,7 +564,7 @@ test('gives a scroll viewer a focus stop and takes it back on unload', async t =
   ui.session.open()
   ui.open()
   ui.runFrame()
-  assert.equal(ui.page.document.activeElement, ui.page.scroll)
+  assert.ok(ui.page.document.activeElement === ui.page.scroll)
   assert.equal(ui.page.scroll.getAttribute('tabindex'), '-1')
   assert.equal(ui.page.scroll.hasAttribute('data-dsh-aggressive-sidebar-focus'), true)
   ui.disposeAll()
@@ -580,7 +580,7 @@ test('prefers an editor or embedded frame over a scroll container', async t => {
       ui.session.open()
       ui.open()
       ui.runFrame()
-      assert.equal(ui.page.document.activeElement, ui.page[element])
+      assert.ok(ui.page.document.activeElement === ui.page[element])
     })
   }
 })
@@ -591,7 +591,7 @@ test('falls back to the dock pane when the page has no content stop', async t =>
   ui.session.open()
   ui.open()
   ui.runFrame()
-  assert.equal(ui.page.document.activeElement, ui.page.pane)
+  assert.ok(ui.page.document.activeElement === ui.page.pane)
   assert.equal(ui.page.pane.focusCalls, 1)
   assert.equal(ui.frames.size, 1, 'the retry waits for a page that may still mount')
   ui.runFrame(801)
@@ -606,7 +606,7 @@ test('keeps focus a page already owns', async t => {
   ui.open()
   ui.page.document.activeElement = ui.page.root
   ui.runFrame()
-  assert.equal(ui.page.document.activeElement, ui.page.root)
+  assert.ok(ui.page.document.activeElement === ui.page.root)
   assert.equal(ui.page.pane.focusCalls, 0)
   assert.equal(ui.page.root.focusCalls, 0)
   assert.equal(ui.frames.size, 0)
@@ -622,7 +622,7 @@ test('cancels a pending focus on the next pointer or key press', async t => {
       assert.equal(ui.frames.size, 1)
       ui.page.document.dispatchEvent(new Event(type))
       assert.equal(ui.frames.size, 0)
-      assert.equal(ui.page.document.activeElement, ui.page.document.body)
+      assert.ok(ui.page.document.activeElement === ui.page.document.body)
     })
   }
 })
@@ -637,7 +637,7 @@ test('cancels a pending focus when the column closes', async t => {
   ui.close()
   await flush()
   assert.equal(ui.frames.size, 0)
-  assert.equal(ui.page.document.activeElement, ui.page.document.body)
+  assert.ok(ui.page.document.activeElement === ui.page.document.body)
 })
 
 test('ignores an open in a background session', async t => {
@@ -664,7 +664,7 @@ test('routes the header button through the native toggle and then focuses the pa
   assert.equal(ui.nativeCalls(), 1)
   assert.equal(event.defaultPrevented, true)
   ui.runFrame()
-  assert.equal(ui.page.document.activeElement, ui.page.root)
+  assert.ok(ui.page.document.activeElement === ui.page.root)
 })
 
 test('leaves the builtin click alone when the controller has no toggle', async t => {
@@ -679,7 +679,7 @@ test('leaves the builtin click alone when the controller has no toggle', async t
   })
   ui.page.document.dispatchEvent(event)
   assert.equal(event.defaultPrevented, false)
-  assert.equal(ui.page.document.activeElement, ui.page.document.body)
+  assert.ok(ui.page.document.activeElement === ui.page.document.body)
 })
 
 test('unload cancels a pending page focus', async t => {
@@ -691,5 +691,5 @@ test('unload cancels a pending page focus', async t => {
   ui.disposeAll()
   assert.equal(ui.frames.size, 0)
   ui.runFrame()
-  assert.equal(ui.page.document.activeElement, ui.page.document.body)
+  assert.ok(ui.page.document.activeElement === ui.page.document.body)
 })
