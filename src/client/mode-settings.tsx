@@ -11,7 +11,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
-import { KnobRow, KnobsPanel, knobsFeedbackKey, knobsFeedbackTone, useKnobSave } from '@miorin/dsh-plugin-knobs-ui'
+import { KnobRow, KnobsPanel, useKnobField } from '@miorin/dsh-plugin-knobs-ui'
 import { useId } from 'react'
 import { DEFAULT_MODE, ENTRY_ID, isOpeningMode, PACKAGE_NAME } from '../lib/opening-mode.js'
 import type { OpeningMode, SidebarSettings } from '../lib/opening-mode.js'
@@ -37,19 +37,18 @@ type ModeSettingProps = InjectFace<ModeSettingsInjected> & PropsLocale<typeof EN
 
 function ModeSetting({ useSidebarSettings, saveMode, t, view }: ModeSettingProps) {
   const { status, value, writable } = useSidebarSettings(state => state)
-  const save = useKnobSave(saveMode)
+  const modeField = useKnobField<OpeningMode>({
+    value: value?.mode ?? DEFAULT_MODE,
+    status,
+    writable,
+    save: saveMode,
+  })
   const id = useId()
   if (view === 'summary') return null
 
-  const mode = value?.mode ?? DEFAULT_MODE
-  const activeMode = save.pending ?? mode
-  const canChoose = status === 'ready' && writable
-  const busy = save.pending !== undefined || status === 'loading'
-  const feedback = knobsFeedbackKey({ status, writable, saving: save.pending !== undefined, failed: save.failed })
-
   function choose(next: string): void {
-    if (!canChoose || !isOpeningMode(next) || next === mode) return
-    void save.commit(next)
+    if (!isOpeningMode(next)) return
+    void modeField.commit(next)
   }
 
   return (
@@ -60,21 +59,21 @@ function ModeSetting({ useSidebarSettings, saveMode, t, view }: ModeSettingProps
       data-dsh-aggressive-sidebar-settings=""
     >
       <KnobRow
-        aria-busy={busy || undefined}
+        aria-busy={modeField.busy || undefined}
         wrap="wide"
-        icon={activeMode === 'left-sidebar'
+        icon={modeField.value === 'left-sidebar'
           ? <IconPanelLeftOutlineMedium size={16} />
           : <IconFullscreenOutlineMedium size={16} />}
         title={t('mode')}
-        indicator={busy && <StateDot state="ongoing" size={12} />}
-        description={t(activeMode === 'left-sidebar' ? 'leftSidebarHint' : 'fullscreenHint')}
-        feedback={feedback === undefined ? undefined : { id: `${id}-status`, text: t(feedback), tone: knobsFeedbackTone(feedback) }}
+        indicator={modeField.busy && <StateDot state="ongoing" size={12} />}
+        description={t(modeField.value === 'left-sidebar' ? 'leftSidebarHint' : 'fullscreenHint')}
+        feedback={modeField.rowFeedback(t, `${id}-status`)}
         control={
           <SegmentedControl
             id={id}
-            value={activeMode}
+            value={modeField.value}
             label={t('mode')}
-            disabled={!canChoose}
+            disabled={!modeField.canEdit}
             options={[
               { value: 'left-sidebar', label: t('leftSidebar'), title: t('leftSidebarHint') },
               { value: 'fullscreen', label: t('fullscreen'), title: t('fullscreenHint') },
