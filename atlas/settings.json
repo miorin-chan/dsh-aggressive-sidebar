@@ -2,7 +2,7 @@
   "version": 1,
   "owner": "@miorin/dsh-aggressive-sidebar",
   "flags": {
-    "significantWorkflowChange": {
+    "workflowImpact": {
       "en": "On wide screens, the right sidebar covers the chat and takes keyboard focus when it opens. Change the expansion mode in plugin settings.",
       "zh": "宽屏上打开右侧栏时，它会盖住对话并接收键盘输入。可在插件设置中调整展开模式。",
       "ja": "広い画面で右サイドバーを開くと、チャットを覆い、キーボードフォーカスが移ります。展開方法はプラグイン設定で変更できます。",
