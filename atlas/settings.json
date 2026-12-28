@@ -1,6 +1,18 @@
 {
   "version": 1,
   "owner": "@miorin/dsh-aggressive-sidebar",
+  "flags": {
+    "significantWorkflowChange": {
+      "en": "On wide screens, the right sidebar covers the chat and takes keyboard focus when it opens. Change the expansion mode in plugin settings.",
+      "zh": "宽屏上打开右侧栏时，它会盖住对话并接收键盘输入。可在插件设置中调整展开模式。",
+      "ja": "広い画面で右サイドバーを開くと、チャットを覆い、キーボードフォーカスが移ります。展開方法はプラグイン設定で変更できます。",
+      "de": "Auf breiten Bildschirmen verdeckt die rechte Seitenleiste beim Öffnen den Chat und erhält den Tastaturfokus. Den Anzeigemodus können Sie in den Plugin-Einstellungen ändern.",
+      "es": "En pantallas anchas, la barra lateral derecha cubre el chat y recibe el foco del teclado al abrirse. Puede ajustar el modo de expansión en la configuración del complemento.",
+      "fr": "Sur grand écran, le volet droit recouvre la discussion et prend le focus du clavier à l’ouverture. Vous pouvez régler le mode d’ouverture dans les paramètres du plugin.",
+      "pt": "Em telas largas, a barra lateral direita cobre a conversa e recebe o foco do teclado ao abrir. Você pode ajustar o modo de expansão nas configurações do plug-in.",
+      "ru": "На широком экране правая панель при открытии перекрывает чат и получает фокус клавиатуры. Режим раскрытия можно изменить в настройках плагина."
+    }
+  },
   "preferences": [{ "id": "mode", "scope": "profile", "values": ["left-sidebar", "fullscreen"] }],
   "items": [{
     "id": "wide-layout",
