@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 — 2026-12-28
+
+- Limit style recalculation when the right sidebar opens in fullscreen mode.
+- Use the shared settings control to show when a layout choice is saving or fails to save.
+
 ## 0.1.5 — 2026-12-26
 
 - Support the DSH 0.4.0 release line.
