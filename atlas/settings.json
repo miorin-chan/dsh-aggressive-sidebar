@@ -1,18 +1,6 @@
 {
   "version": 1,
   "owner": "@miorin/dsh-aggressive-sidebar",
-  "flags": {
-    "workflowImpact": {
-      "en": "On wide screens, the right sidebar covers the chat when it opens. The panel’s fullscreen control puts them side by side, but the sidebar covers the chat again next time.",
-      "zh": "宽屏上打开右侧栏会盖住对话。用面板上的全屏切换可恢复并排，下次打开仍会盖住。",
-      "ja": "広い画面で右サイドバーを開くと、チャットが覆われます。パネルの全画面切り替えで並べて表示できますが、次に開くとまた覆われます。",
-      "de": "Auf breiten Bildschirmen verdeckt die rechte Seitenleiste beim Öffnen den Chat. Mit dem Vollbildschalter des Panels stehen beide nebeneinander. Beim nächsten Öffnen wird der Chat wieder verdeckt.",
-      "es": "En pantallas anchas, la barra lateral derecha cubre el chat al abrirse. El control de pantalla completa del panel los muestra uno al lado del otro, pero la próxima vez volverá a cubrirlo.",
-      "fr": "Sur grand écran, la barre latérale droite recouvre la discussion à l’ouverture. Le bouton plein écran du panneau les place côte à côte, mais elle recouvrira à nouveau la discussion la prochaine fois.",
-      "pt": "Em telas largas, a barra lateral direita cobre a conversa ao abrir. O controle de tela cheia do painel mostra as duas lado a lado, mas a barra volta a cobrir a conversa na próxima vez.",
-      "ru": "На широком экране правая боковая панель при открытии закрывает чат. Кнопка полноэкранного режима на панели размещает их рядом, но при следующем открытии панель снова закроет чат."
-    }
-  },
   "preferences": [{ "id": "mode", "scope": "profile", "values": ["left-sidebar", "fullscreen"] }],
   "items": [{
     "id": "wide-layout",
