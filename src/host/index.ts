@@ -18,8 +18,8 @@ function savedMode({ user, value }: SettingsDescriptor) {
   }
 }
 
-export function apply(ctx: Context): void {
-  ctx.inject(['settings'], (scope) => {
+export function apply(ctx: Pick<Context, 'fiber' | 'inject'>): void {
+  ctx.inject(['settings'], (scope: Pick<Context, 'settings' | 'effect' | 'provide'>) => {
     scope.effect(() => scope.settings.configure({ auto: false }, ctx.fiber))
     let active = true
     function snapshot() {

@@ -140,7 +140,9 @@ function SidebarWidth({ useSidebarSettings }: InjectFace<Pick<ModeSettingsInject
   return wide ? <style>{WIDE_CSS}</style> : null
 }
 
-export function registerModeSettings(ctx: Context): void {
+type SettingsContext = Pick<Context, 'slots' | 'locale' | 'configForms' | 'effect'>
+
+export function registerModeSettings(ctx: SettingsContext): void {
   const form = ctx.configForms.get<SidebarSettings>(ENTRY_ID)
   const hooks = { sidebarSettings: form }
   const settings: ModeSettingsInjected = { hooks, saveMode: mode => form.set('mode', mode) }

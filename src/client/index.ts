@@ -95,10 +95,11 @@ function surfaceOf(store: AdoptedStore, sessionId: SessionId) {
 }
 
 /** Services this module needs before `apply` runs. */
-export const inject = ['sidebarRight']
+export const inject = ['sidebarRight'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number] | 'effect' | 'inject'>
 
 /** Prepare the native presentation, move focus on open, and register the mode preference. */
-export function apply(ctx: Context): void {
+export function apply(ctx: PluginContext): void {
 ctx.inject(['slots', 'locale', 'configForms'], registerModeSettings)
 
 const warned = new Set<string>()
