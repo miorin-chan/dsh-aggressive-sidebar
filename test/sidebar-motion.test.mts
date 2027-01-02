@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import type { Page } from '../../../tools/dsh-web-drive/lib/page.mts'
+import type { Page } from '@miorin/dsh-web-drive'
 
 const panel = '[data-sidebar-right-session]:not([hidden]) [data-sidebar-right-panel="fullscreen"][data-sidebar-right-open]'
 const mode = '[data-dsh-aggressive-sidebar-settings] [role="tablist"]'
@@ -72,7 +72,7 @@ async function toggleAndMeasure(page: Page, toggle: string, motion: boolean): Pr
 test('the right panel follows the animated left sidebar edge', { timeout: 60_000 }, async t => {
   const url = process.env.DSH_SIDEBAR_TEST_URL
   if (!url) return t.skip('Set DSH_SIDEBAR_TEST_URL to a disposable English DSH Web profile')
-  const { open, byLabel, bySel, byText } = await import('../../../tools/dsh-web-drive/lib/page.mts')
+  const { open, byLabel, bySel, byText } = await import('@miorin/dsh-web-drive')
   const page = await open(url, { viewport: { width: 1440, height: 900 } })
   try {
     const plugins = byLabel('Plugins')
