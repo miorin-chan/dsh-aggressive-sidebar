@@ -15,7 +15,7 @@ DSH exposes no presentation setter, so the client reads and drives a few interna
 - Read [DESIGN.md](DESIGN.md) before changing product behavior, and index implementation notes
   and verification records in [docs/README.md](docs/README.md).
 - Write design and development documents in Chinese.
-- Screenshots are defined in `scripts/shots.mts`; refresh them with `npx @miorin/dsh-plugin-shots --write`.
+- Screenshots are defined in `scripts/shots.mts`; refresh them with `pnpm exec dsh-plugin-shots --write`.
 
 ## Structure and boundaries
 
@@ -36,6 +36,6 @@ DSH exposes no presentation setter, so the client reads and drives a few interna
 
 ## Build, check, and format
 
-- After a DSH upgrade, run `node scripts/sync-types.mjs` to repin the type packages and then `npm run check`;
+- After a DSH upgrade, run `node scripts/sync-types.mjs` to repin the type packages and then `pnpm run check`;
   confirm in the running UI the first opening, closing and reopening, and switching to split view while open.
   Use the terminal, version control, and a scrolling file preview to confirm that the keyboard acts on the page content.
